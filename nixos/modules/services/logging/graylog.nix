@@ -38,9 +38,7 @@ in
 
       enable = lib.mkEnableOption "Graylog, a log management solution";
 
-      package = lib.mkPackageOption pkgs "graylog" {
-        example = "graylog-6_0";
-      };
+      package = lib.mkPackageOption pkgs "graylog-7_2" { };
 
       user = lib.mkOption {
         type = lib.types.str;
@@ -90,7 +88,7 @@ in
       elasticsearchHosts = lib.mkOption {
         type = lib.types.listOf lib.types.str;
         example = lib.literalExpression ''[ "http://node1:9200" "http://user:password@node2:19200" ]'';
-        description = "List of valid URIs of the http ports of your elastic nodes. If one or more of your elasticsearch hosts require authentication, include the credentials in each node URI that requires authentication";
+        description = "List of valid URIs of the HTTP ports of your OpenSearch nodes. If one or more of them require authentication, include the credentials in each such node URI";
       };
 
       dataDir = lib.mkOption {
@@ -129,22 +127,6 @@ in
   ###### implementation
 
   config = lib.mkIf cfg.enable {
-
-    # Note: when changing the default, make it conditional on
-    # ‘system.stateVersion’ to maintain compatibility with existing
-    # systems!
-    services.graylog.package =
-      let
-        mkThrow = ver: throw "graylog-${ver} was removed, please upgrade your graylog version.";
-        base =
-          if lib.versionAtLeast config.system.stateVersion "25.05" then
-            pkgs.graylog-6_0
-          else if lib.versionAtLeast config.system.stateVersion "23.05" then
-            mkThrow "5_1"
-          else
-            mkThrow "3_3";
-      in
-      lib.mkDefault base;
 
     users.users = lib.mkIf (cfg.user == "graylog") {
       graylog = {

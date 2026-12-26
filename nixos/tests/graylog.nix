@@ -14,7 +14,6 @@
 
       services.graylog = {
         enable = true;
-        package = pkgs.graylog-7_2;
         passwordSecret = "YGhZ59wXMrYOojx5xdgEpBpDw2N6FbhM4lTtaJ1KPxxmKrUvSlDbtWArwAWMQ5LKx1ojHEVrQrBMVRdXbRyZLqffoUzHfssc";
         elasticsearchHosts = [ "http://localhost:9200" ];
 

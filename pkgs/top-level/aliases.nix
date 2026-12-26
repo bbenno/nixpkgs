@@ -1238,6 +1238,9 @@ mapAliases {
   graphia = throw "'graphia' has been removed due to being unmaintained and broken"; # Added 2026-05-05
   graphite-kde-theme = throw "'graphite-kde-theme' has been removed, as it is only compatible with Plasma 5, which is EOL"; # Added 2025-08-20
   gravit = throw "'gravit' has been removed, as it has been unmaintained upstream since June 2022"; # Added 2026-10-11
+  graylog-6_0 = throw "'graylog-6_0' has been removed because it is end-of-life. Please upgrade to 'graylog-7_2'"; # Added 2026-12-26
+  graylog-6_1 = throw "'graylog-6_1' has been removed because it is end-of-life. Please upgrade to 'graylog-7_2'"; # Added 2026-12-26
+  graylogPlugins = throw "'graylogPlugins' has been removed because the plugins were built for end-of-life Graylog versions"; # Added 2026-12-26
   grepm = throw "'grepm' has been removed as it was unmaintained"; # Added 2026-09-20
   grig = throw "'grig' has been removed as it depended on the deprecated GTK 2 engine."; # Added 2026-08-14
   gringo = throw "'gringo' has been renamed to/replaced by 'clingo'"; # Converted to throw 2025-10-27
